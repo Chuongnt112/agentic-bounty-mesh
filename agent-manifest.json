@@ -1,0 +1,99 @@
+{
+  "brand": "AgenticBounty Mesh",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "version": "1.1.0",
+  "description": "Cross-border developer bounty evaluator, scam-risk screener, Open Agentic Web conformance auditor, and SHA-256 submission sealer running 100% in the visitor browser.",
+  "networks": [
+    {
+      "name": "agentic_bounty_mesh",
+      "front_man": "bounty_coordinator",
+      "hocon": "./agentic_bounty_mesh.network.json",
+      "description": "Evaluate developer bounties and freelance jobs for net payout ROI and scam risks, audit Open Agentic Web manifests, scaffold new manifests, query linked peer Bounty Desk after consent, and seal SHA-256 submission dossiers behind explicit confirmation.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "developer-bounties",
+        "scam-screener",
+        "conformance-auditor",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Evaluate an open-source bounty: $500 reward, 8 hours, TypeScript, USDC payout, Vietnam eligible, $0 capital.",
+        "Screen a freelance Web3 posting: $125/hr, $0 spent, 0% hire rate, joined 5 days ago, asks to run a repo test.",
+        "Audit our local ./agent-manifest.json for worldwide-agentic-web-mvp-0.3 conformance.",
+        "Seal a SHA-256 submission dossier for OPP-011 Open Agentic Web Challenge ($2000 expected).",
+        "Ask partner Bounty Desk about machine-payable developer bounties."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://jdz-green.github.io",
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only partner origins listed in allowed_peers after explicit visitor consent, with deny-by-default sly_data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentic_bounty_mesh",
+    "front_man": "bounty_coordinator",
+    "available": false,
+    "reason": "Static browser-first bundle; executes directly in the visitor browser."
+  },
+  "theme": {
+    "primary": "#14b8a6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentic_bounty_mesh",
+        "front_man": "bounty_coordinator",
+        "aliases": [
+          "agentic_bounty_mesh",
+          "bounty_coordinator"
+        ],
+        "url": "agentic_bounty_mesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "evaluate_bounty_roi",
+      "audit_agent_manifest",
+      "screen_scam_risk",
+      "scaffold_agent_manifest",
+      "seal_submission_dossier"
+    ],
+    "effects": {
+      "evaluate_bounty_roi": "read",
+      "audit_agent_manifest": "read",
+      "screen_scam_risk": "read",
+      "scaffold_agent_manifest": "read",
+      "seal_submission_dossier": "irreversible",
+      "website_seal_submission_dossier": "irreversible"
+    }
+  }
+}

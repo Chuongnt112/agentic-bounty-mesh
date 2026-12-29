@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgenticBounty Mesh — Open Agentic Web MVP 0.3 Node</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" type="application/json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div>
+        <h1>AgenticBounty Mesh</h1>
+        <p class="subtitle">Worldwide Agentic Web MVP 0.3 · Cross-Border Bounty ROI, Scam Screener &amp; Conformance Node</p>
+      </div>
+    </div>
+    <div class="status-badges">
+      <span id="badge-spec" class="badge badge-ok">Spec: Loading...</span>
+      <span id="badge-mode" class="badge badge-neutral">Mode: LOCAL_DETERMINISTIC</span>
+      <a class="badge badge-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+      <a class="badge badge-link" href="./agentic_bounty_mesh.network.json" target="_blank" rel="noopener">network.json</a>
+      <a class="badge badge-link" href="./links.json" target="_blank" rel="noopener">links.json</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-main">
+      <div class="panel-header">
+        <h2>Front Agent Console (<code>bounty_coordinator</code>)</h2>
+        <span id="budget-meter" class="muted">Budget: 0 / 20 trace steps · 0 tool calls</span>
+      </div>
+
+      <div class="sample-chips" id="sample-chips" aria-label="Sample prompts"></div>
+
+      <form id="prompt-form" class="prompt-form">
+        <label for="prompt-input" class="sr-only">Message bounty_coordinator</label>
+        <textarea
+          id="prompt-input"
+          data-agent-check="input"
+          rows="3"
+          placeholder="Ask bounty_coordinator to evaluate net bounty ROI, screen a Web3 posting for scam risk, audit ./agent-manifest.json, seal a SHA-256 dossier, or ask partner Bounty Desk..."
+        ></textarea>
+        <div class="form-actions">
+          <button type="button" id="btn-test-pii" class="btn btn-secondary">Test Privacy Firewall</button>
+          <button type="submit" id="btn-run" data-agent-check="send" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+
+      <div id="privacy-banner" class="alert hidden" role="status"></div>
+
+      <section class="result-card">
+        <h3>Agent Response</h3>
+        <div id="answer-output" class="answer-box">Select a sample query or type a request to run the 4-agent Neuro SAN network locally or with your BYOK router.</div>
+      </section>
+
+      <section class="result-card">
+        <div class="panel-header">
+          <h3>Structured Action Output</h3>
+          <button type="button" id="btn-copy-json" class="btn btn-small">Copy JSON</button>
+        </div>
+        <pre id="structured-output" class="code-box">{}</pre>
+      </section>
+    </section>
+
+    <aside class="panel panel-side">
+      <section class="side-block">
+        <h2>BYOK LLM Router (Mozilla Otari / OpenAI)</h2>
+        <p class="muted small">
+          Enter your router key to run live LLM tool-calling in the browser, or leave blank for instant zero-key deterministic evaluation. Keys stay in your browser and never go to partner sites.
+        </p>
+        <label class="field">
+          <span>Router Base URL</span>
+          <input id="router-url" type="url" value="https://api.otari.ai/api/v1">
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input id="router-model" type="text" value="gpt-4o-mini">
+        </label>
+        <label class="field">
+          <span>API Key (BYOK)</span>
+          <input id="router-key" data-agent-check="key" type="password" placeholder="Optional API key (sk-... / otk_...)">
+        </label>
+        <div class="form-actions" style="margin-top: 10px;">
+          <button type="button" id="btn-clear-key" class="btn btn-small">Clear</button>
+          <button type="button" id="btn-save-key" data-agent-check="key-save" class="btn btn-primary btn-small">Save Key</button>
+        </div>
+        <p id="key-status" class="muted small" style="margin-top: 6px;">Zero-key mode active.</p>
+      </section>
+
+      <section class="side-block">
+        <h2>Live Multi-Agent Trace</h2>
+        <ol id="trace-list" class="trace-list">
+          <li class="muted">No execution steps recorded yet.</li>
+        </ol>
+      </section>
+
+      <section class="side-block">
+        <h2>Registered Site Actions</h2>
+        <ul id="tool-list" class="tool-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="consent-dialog" class="consent-dialog">
+    <form method="dialog" class="dialog-inner">
+      <h3 id="consent-title">Confirmation Required</h3>
+      <p id="consent-message"></p>
+      <p class="muted small">
+        Enforced by the browser runtime before irreversible actions or cross-origin partner calls.
+      </p>
+      <div class="dialog-actions">
+        <button id="consent-deny" value="deny" class="btn btn-secondary">Cancel</button>
+        <button id="consent-allow" value="allow" class="btn btn-primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

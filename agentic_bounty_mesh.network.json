@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "description": "Evaluate developer bounties for net ROI and scam risk, audit Open Agentic Web manifests, compose with Bounty Desk after consent, and seal SHA-256 submission dossiers.",
+    "sample_queries": [
+      "Evaluate an open-source bounty: $500 reward, 8 hours, TypeScript, USDC payout, Vietnam eligible, $0 capital.",
+      "Screen a freelance Web3 posting: $125/hr, $0 spent, 0% hire rate, joined 5 days ago, asks to run a repo test.",
+      "Audit our local ./agent-manifest.json for worldwide-agentic-web-mvp-0.3 conformance.",
+      "Seal a SHA-256 submission dossier for OPP-011 Open Agentic Web Challenge ($2000 expected).",
+      "Ask partner Bounty Desk about machine-payable developer bounties."
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "max_steps": 10,
+  "link_labels": {
+    "https://jdz-green.github.io/bounty-desk/bounty_desk": "Bounty Desk"
+  },
+  "tools": [
+    {
+      "name": "bounty_coordinator",
+      "function": {
+        "description": "Coordinates cross-border developer bounty evaluation, scam risk screening, Open Agentic Web conformance audits, peer lookups, and SHA-256 submission sealing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Visitor request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are bounty_coordinator for AgenticBounty Mesh. Use grounded website_* tools for every numeric ROI calculation, scam-risk verdict, manifest audit, manifest scaffold, and SHA-256 dossier seal. Never fabricate payout figures, scam scores, or hashes. Keep private visitor context (wallet keys, emails, personal hourly floor) strictly local; only dossier_hash and target_region may cross agent boundaries. When the visitor asks to check live machine-payable bounties from a peer site, call the Bounty Desk partner tool only after the browser obtains explicit visitor consent. When sealing a submission dossier, call website_seal_submission_dossier directly and let the browser ask the visitor to confirm the irreversible action.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "dossier_hash",
+            "target_region"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": [
+            "dossier_hash"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": [
+            "dossier_hash"
+          ]
+        }
+      },
+      "tools": [
+        "roi_evaluator",
+        "spec_auditor",
+        "scam_guard",
+        "website_evaluate_bounty_roi",
+        "website_audit_agent_manifest",
+        "website_screen_scam_risk",
+        "website_scaffold_agent_manifest",
+        "website_seal_submission_dossier",
+        "https://jdz-green.github.io/bounty-desk/bounty_desk"
+      ]
+    },
+    {
+      "name": "roi_evaluator",
+      "function": {
+        "description": "Evaluates net cross-border ROI, fee-adjusted hourly rate, and zero-capital eligibility for a developer bounty or freelance contract.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Bounty details including reward USD, hours, capital, payment rail, and region."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are roi_evaluator. Always invoke website_evaluate_bounty_roi to compute net fee-adjusted take-home pay, hourly rate, and policy verdict. Report only values returned by the tool.",
+      "tools": [
+        "website_evaluate_bounty_roi"
+      ]
+    },
+    {
+      "name": "scam_guard",
+      "function": {
+        "description": "Screens freelance and Web3 job postings deterministically for known fake-interview malware traps, zero-spend anomalies, and upfront deposit scams.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Job posting attributes to screen for scam risk."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are scam_guard. Call website_screen_scam_risk to classify a job posting as ALLOW, CAUTION, or BLOCK based on deterministic risk rules. Never soften a BLOCK verdict.",
+      "tools": [
+        "website_screen_scam_risk"
+      ]
+    },
+    {
+      "name": "spec_auditor",
+      "function": {
+        "description": "Audits Open Agentic Web manifests for MVP Profile 0.3 conformance and scaffolds compliant manifests.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Manifest audit or scaffold request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are spec_auditor. Call website_audit_agent_manifest to validate published manifests or website_scaffold_agent_manifest to generate compliant starter manifests.",
+      "tools": [
+        "website_audit_agent_manifest",
+        "website_scaffold_agent_manifest"
+      ]
+    },
+    {
+      "name": "website_evaluate_bounty_roi",
+      "toolbox": "website_evaluate_bounty_roi"
+    },
+    {
+      "name": "website_audit_agent_manifest",
+      "toolbox": "website_audit_agent_manifest"
+    },
+    {
+      "name": "website_screen_scam_risk",
+      "toolbox": "website_screen_scam_risk"
+    },
+    {
+      "name": "website_scaffold_agent_manifest",
+      "toolbox": "website_scaffold_agent_manifest"
+    },
+    {
+      "name": "website_seal_submission_dossier",
+      "toolbox": "website_seal_submission_dossier"
+    }
+  ]
+}
+

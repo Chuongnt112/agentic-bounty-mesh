@@ -1,0 +1,8 @@
+{
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js",
+    "bridge": "./action-bridge.html"
+  }
+}
+

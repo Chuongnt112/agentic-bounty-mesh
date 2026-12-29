@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AgenticBounty Mesh — Action Bridge</title>
+</head>
+<body>
+  <script type="module">
+    import { registerActions } from './bridge-actions.js'
+
+    const registry = new Map()
+    registerActions({
+      register(definition) {
+        registry.set(definition.name, definition)
+      }
+    })
+
+    window.addEventListener('message', async (event) => {
+      const payload = event.data
+      if (!payload || payload.type !== 'nsdeploy-action-call') {
+        return
+      }
+      const action = registry.get(payload.name)
+      if (!action || action.effect !== 'read') {
+        event.source?.postMessage(
+          { type: 'nsdeploy-action-result', id: payload.id, ok: false, reason: 'Action unavailable' },
+          event.origin
+        )
+        return
+      }
+      try {
+        const result = await action.execute(payload.args ?? {})
+        event.source?.postMessage(
+          { type: 'nsdeploy-action-result', id: payload.id, ok: true, result },
+          event.origin
+        )
+      } catch (error) {
+        event.source?.postMessage(
+          { type: 'nsdeploy-action-result', id: payload.id, ok: false, reason: error.message },
+          event.origin
+        )
+      }
+    })
+  </script>
+</body>
+</html>
+
